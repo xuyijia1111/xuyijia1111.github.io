@@ -229,6 +229,20 @@
 #softball-game canvas{cursor:crosshair!important}
 #softball-game button,#softball-game input[type=range]{cursor:pointer!important}
 
+
+/* Home-run celebration: contained inside the field, never obscures the rest of the portfolio. */
+#softball-game .hr-celebration{position:absolute;inset:0;z-index:16;pointer-events:none;overflow:hidden;display:none;align-items:center;justify-content:center;isolation:isolate}
+#softball-game .hr-celebration.is-active{display:flex}
+#softball-game .hr-celebration::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#22344d38 0%,#192b4710 56%,transparent 80%);animation:hr-glow .75s ease-out both}
+#softball-game .hr-banner{position:relative;z-index:2;text-align:center;padding:18px 38px;border-radius:26px;transform:scale(.25) rotate(-8deg);opacity:0;animation:hr-bounce .9s cubic-bezier(.22,1.4,.3,1) .06s forwards;filter:drop-shadow(0 8px 0 #173d5b88) drop-shadow(0 14px 18px #1b345b77)}
+#softball-game .hr-banner strong{display:block;font-family:Quicksand,'Arial Black',sans-serif;font-size:clamp(32px,6.2vw,86px);font-weight:900;letter-spacing:.035em;line-height:1.05;color:#fff4ad;-webkit-text-stroke:2.5px #d04f83;text-shadow:4px 4px 0 #b83b6d,0 0 24px #fff5bb}
+#softball-game .hr-banner span{display:inline-block;margin-top:13px;font-family:Quicksand,sans-serif;font-size:clamp(13px,1.8vw,22px);font-weight:800;color:white;background:#d04f83;border:2px solid #fff5bd;padding:7px 19px;border-radius:999px;box-shadow:0 4px 0 #9b3a68}
+#softball-game .hr-confetti{position:absolute;top:-13%;left:var(--hx);width:var(--hw);height:var(--hh);background:var(--hc);border-radius:2px;transform:rotate(var(--hr));opacity:0;z-index:3;animation:hr-fall var(--ht) linear var(--hd) forwards}
+#softball-game .hr-confetti.round{border-radius:50%}
+@keyframes hr-bounce{0%{transform:scale(.22) rotate(-9deg);opacity:0}45%{transform:scale(1.21) rotate(4deg);opacity:1}69%{transform:scale(.92) rotate(-2deg)}84%{transform:scale(1.06) rotate(1deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes hr-fall{0%{transform:translate3d(0,-10px,0) rotate(0);opacity:1}75%{opacity:1}100%{transform:translate3d(var(--hs),680px,0) rotate(var(--hrot));opacity:0}}
+@keyframes hr-glow{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#softball-game .hr-banner{animation:none;opacity:1;transform:none}#softball-game .hr-confetti{display:none}}
 </style><meta content="Figma checked 2026-12-09; latest verified changes applied" name="portfolio-design-version"/><style id="timing-driven-batting-ui">
 #softball-game .timing-help{background:#fffaf4;border:1px solid #e9dacf;border-radius:11px;padding:11px 12px;color:#52647b;font-size:12px;line-height:1.45}
 #softball-game .timing-help>strong{display:block;color:#ac5176;font-size:13px;margin-bottom:7px}
@@ -250,7 +264,7 @@
 <button id="helena-project-launch" class="helena-project-launch" type="button" aria-label="Open My Softball Journey Project 01" title="My Softball Journey"></button>
 <article id="softball-game" aria-label="First-person right-handed fastpitch softball batting simulation">
   <div class="gamehead"><div><div class="eyebrow">HELENA'S MINI GAME · FIRST-PERSON BATTING</div><h3>🥎 Softball Challenge</h3><p>右打者第一视角 · 鼠标移动转动视线 · 观察下手投球并击球</p></div><button id="g-full" class="fullscreen-btn" type="button">⛶ 全屏体验</button></div>
-  <div class="gamebody"><div class="visual"><canvas id="softball-canvas" width="1040" height="590" aria-label="从三垒侧右打者打击区观看投手、两侧界外线、外野和守备员的第一视角球场"></canvas><div class="game-hud"><div class="hud-item">IN PLAY <b id="g-hits">0</b></div><div class="hud-item">OUTS <b id="g-outs">0</b></div><div class="hud-item">COUNT <b id="g-count">0 – 0</b></div><div class="hud-item" id="g-pitchtype">READY</div></div><div class="visual-bottom"><span>GENTLE HEAD TRACKING · 盯球、看板、抓时机</span><span id="g-charge">RIGHT-HANDED BATTER POV</span></div></div>
+  <div class="gamebody"><div class="visual"><canvas id="softball-canvas" width="1040" height="590" aria-label="从三垒侧右打者打击区观看投手、两侧界外线、外野和守备员的第一视角球场"></canvas><div id="softball-hr" class="hr-celebration" aria-live="polite" aria-atomic="true"><div class="hr-banner"><strong>HOME RUN!</strong><span>🥎 全垒打！</span></div></div><div class="game-hud"><div class="hud-item">IN PLAY <b id="g-hits">0</b></div><div class="hud-item">OUTS <b id="g-outs">0</b></div><div class="hud-item">COUNT <b id="g-count">0 – 0</b></div><div class="hud-item" id="g-pitchtype">READY</div></div><div class="visual-bottom"><span>GENTLE HEAD TRACKING · 盯球、看板、抓时机</span><span id="g-charge">RIGHT-HANDED BATTER POV</span></div></div>
     <aside class="controls"><div class="control-eyebrow">BATTING CONTROLS</div><p class="instruct">站在右打击区，投球时视角会轻微提前跟球，并稳定保留本垒板；右上角好球带显示预测落点。提前或挥晚都可能挥空。<strong>待球时不显示球棒</strong>，挥棒或触击时才进入视野。</p><div class="timing-help"><strong>击球方向由时机决定</strong><div class="timing-track"><span>提前挥棒<br>↖ 三垒侧</span><span>正好击中<br>↑ 中外野</span><span>稍晚挥棒<br>↗ 一垒侧</span></div><small>右打者｜点击或按空格挥棒；快速点击/快速扫动会增加击球力量，挥棒仰角控制球的高低。</small></div><div class="control-label">挥棒仰角 · BAT ANGLE <strong id="g-angle-label">+12°</strong></div><input type="range" min="-25" max="55" value="12" id="g-angle" aria-label="Swing elevation angle"><div class="angle-hints"><span>低 ↘ 地滚球</span><span>水平 → 平飞</span><span>高 ↗ 高飞</span></div><div class="action-grid"><button id="g-pitch" class="pitch-btn" type="button">开始投球 · PITCH</button><button id="g-swing" class="swing-btn" type="button">挥棒 · SWING</button><button id="g-bunt" type="button">触击 · BUNT</button><button id="g-take" type="button">选球 · TAKE</button></div><div class="last-result" id="g-last">WELCOME TO THE BOX</div><div id="g-status" role="status" aria-live="polite">准备开始。</div><button type="button" id="g-reset" class="reset-btn">↻ 重新开始</button><div class="hotkeys">空格 / 点击球场：挥棒 · B：触击 · T：选球 · P：投球 · F：全屏<br>W / S：调整挥棒仰角；提前拉左，稍晚打右</div>
     </aside></div><div class="gamefoot"><span>Fastpitch softball · 右打者第一视角 · 没有跑垒动画</span><span>教学模式：IN PLAY 记录成功击球次数，不等于安打；只模拟空中接杀出局，不模拟传杀一垒。</span></div>
 </article>
@@ -617,7 +631,7 @@ function drawFlight(now){
  const near=state.defenders.find(d=>d.id===f.primary);
  // Only genuine aerial catches, before the ball reaches grass, can produce a fly/line OUT.
  // A ball already touching the ground must never receive the CATCH-OUT ruling.
- if(!f.resolved && near && !f.bunt && (f.type==='fly'||f.type==='line') && t>.61 && t<.99){
+ if(!f.resolved && near && !f.homer && !f.bunt && (f.type==='fly'||f.type==='line') && t>.61 && t<.99){
    const distance=Math.hypot(near.x-ball.x,near.z-ball.z);
    const reachable=ball.y>.55 && ball.y<3.25;
    if(distance<2.65 && reachable){
@@ -629,7 +643,7 @@ function drawFlight(now){
  }
  if(t>=1 && !f.resolved){
    f.resolved=true;
-   if(f.homer){showResult('HOME RUN! · 全垒打 🥎',true);}
+   if(f.homer){showResult('HOME RUN! · 全垒打 🥎',true);celebrateHomeRun();}
    else if(f.bunt){showResult('BUNT · 触击落地（不模拟传一垒）',true);}
    else if(f.type==='ground'){showResult('GROUND BALL · 地滚球落地（不判自动出局）',true);}
    else{showResult(f.type==='line'?'LINE DRIVE · 平飞球落地':'FLY BALL · 高飞球落地',true);}
@@ -652,6 +666,41 @@ function fieldersReact(f){if(!f)return;const eligible=state.defenders.filter(d=>
  if(primary){const factor=f.bunt||f.type==='ground'?1:.89;primary.tx=f.tx*factor;primary.tz=f.tz*factor;f.primary=primary.id;}
 }
 function setStatus(s){UI.status.textContent=s}
+let homeRunCelebrationTimer=0;
+function clearHomeRunCelebration(){
+ const layer=document.getElementById('softball-hr');
+ if(!layer)return;
+ clearTimeout(homeRunCelebrationTimer);
+ layer.classList.remove('is-active');
+ layer.querySelectorAll('.hr-confetti').forEach(piece=>piece.remove());
+}
+function celebrateHomeRun(){
+ const layer=document.getElementById('softball-hr');
+ if(!layer)return;
+ clearHomeRunCelebration();
+ // Restart pop animation on repeated home runs.
+ void layer.offsetWidth;
+ const colors=['#f8d75d','#ed80a9','#7db7f0','#fff4bc','#f29a6c','#a6d8b5','#fbfbfb'];
+ const fragment=document.createDocumentFragment();
+ for(let i=0;i<92;i++){
+   const bit=document.createElement('i');
+   bit.className='hr-confetti'+(i%6===0?' round':'');
+   const duration=1.9+Math.random()*1.3;
+   bit.style.setProperty('--hx',(Math.random()*100)+'%');
+   bit.style.setProperty('--hw',(5+Math.random()*9)+'px');
+   bit.style.setProperty('--hh',(7+Math.random()*13)+'px');
+   bit.style.setProperty('--hc',colors[i%colors.length]);
+   bit.style.setProperty('--hd',(Math.random()*.85)+'s');
+   bit.style.setProperty('--ht',duration+'s');
+   bit.style.setProperty('--hs',((Math.random()-.5)*300)+'px');
+   bit.style.setProperty('--hr',Math.floor(Math.random()*360)+'deg');
+   bit.style.setProperty('--hrot',Math.floor((Math.random()-.5)*1200)+'deg');
+   fragment.appendChild(bit);
+ }
+ layer.appendChild(fragment);
+ layer.classList.add('is-active');
+ homeRunCelebrationTimer=setTimeout(clearHomeRunCelebration,4200);
+}
 function showResult(s,good){state.lastResult=s;UI.last.textContent=s;UI.last.style.color=good?'#1f7866':'#ad4d68';setStatus(s)}
 function updateHUD(){UI.count.textContent=`${state.balls} – ${state.strikes}`;UI.hits.textContent=state.hits;UI.outs.textContent=state.outs;UI.pitchType.textContent=state.lastPitch;UI.angleValue.textContent=(state.angle>0?'+':'')+state.angle+'°';UI.pitch.disabled=state.phase==='pitching'||state.phase==='hit';UI.charge.style.opacity=state.phase==='pitching'?'1':'.72';}
 function startPitch(){if(state.phase==='pitching'||state.phase==='hit')return;if(state.outs>=3){setStatus('三出局！请按重新开始');return}const list=['FASTBALL','CHANGEUP','DROP','RISE'];let name=list[Math.random()*list.length|0];const duration=name==='CHANGEUP'?2700:name==='FASTBALL'?2200:2450;state.pitch={start:performance.now(),duration,name,x:rand(-1.1,1.2),drift:rand(-.27,.3)};state.phase='pitching';state.pitches++;state.lastPitch=name;state.swingContact=false;state.autoTrack=0;state.lookActive=false;state.flight=null;resetDefense();setStatus('投手正在下手投球。观察球路，准备挥棒或选球。');updateHUD()}
@@ -693,7 +742,7 @@ function swing(isBunt=false){if(state.phase!=='pitching'){setStatus('请先点�
  const apex=isBunt?.5:type==='ground'?.65:type==='line'?rand(3.1,4.8):clamp(7+Math.max(0,launch-25)*.35,7,20);
  const homer=!isBunt&&type==='fly'&&dist>103&&quality*batSpeed>.85;
  const f={start:now,duration:isBunt?1100:type==='ground'?1600:type==='line'?1750:2050,tx,tz,launch,type,apex,bunt:isBunt,homer,primary:null,resolved:false};state.pitch=null;state.phase='hit';state.flight=f;state.hits++;fieldersReact(f);state.balls=state.strikes=0;setStatus(isBunt?'触击成功：一垒手、三垒手或投手前冲处理。':`击中！${spray<-.18?'提前挥棒 · 三垒侧':spray>.18?'稍晚挥棒 · 一垒侧':'正好击中 · 中路'} · ${type==='ground'?'地滚球':type==='line'?'平飞球':'高飞球'} · 挥棒力度 ${Math.round(batSpeed*100)}%。`);updateHUD();}
-function reset(){state.phase='ready';state.balls=state.strikes=state.hits=state.outs=state.pitches=0;state.lastPitch='READY';state.lastResult='WELCOME TO THE BOX';state.pitch=state.flight=null;state.swingAt=state.buntAt=-1;state.angle=12;state.nextSwingSpeed=.78;state.autoTrack=0;camera.yaw=camera.targetYaw=.128;camera.pitch=camera.targetPitch=-.034;UI.angle.value='12';UI.last.textContent=state.lastResult;state.catchFlash=null;baseDefense();setStatus('右打者视角 · 镜头轻微跟球，但不会一直转走；等待球接近本垒板，过早或过晚都会挥空。');updateHUD()}
+function reset(){clearHomeRunCelebration();state.phase='ready';state.balls=state.strikes=state.hits=state.outs=state.pitches=0;state.lastPitch='READY';state.lastResult='WELCOME TO THE BOX';state.pitch=state.flight=null;state.swingAt=state.buntAt=-1;state.angle=12;state.nextSwingSpeed=.78;state.autoTrack=0;camera.yaw=camera.targetYaw=.128;camera.pitch=camera.targetPitch=-.034;UI.angle.value='12';UI.last.textContent=state.lastResult;state.catchFlash=null;baseDefense();setStatus('右打者视角 · 镜头轻微跟球，但不会一直转走；等待球接近本垒板，过早或过晚都会挥空。');updateHUD()}
 // Genuine mouse-based look. Move mouse around game viewport; no locked cursor needed.
 canvas.addEventListener('pointermove',e=>{const prev=state.lastCursor;const now=performance.now();if(prev&&now-prev.t<160){const pxPerSecond=Math.hypot(e.clientX-prev.x,e.clientY-prev.y)*1000/Math.max(16,now-prev.t);state.mouseSweepSpeed=clamp(pxPerSecond/1600,0,1.25);}state.lastCursor={x:e.clientX,y:e.clientY,t:now};const r=canvas.getBoundingClientRect();const nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;const dx=nx-.5,dy=ny-.5;camera.targetYaw=clamp(.128+dx*.38,-.25,.49);camera.targetPitch=clamp(-.01+dy*.18,-.16,.19);state.lookActive=true;});
 canvas.addEventListener('pointerleave',()=>{state.lookActive=false;});canvas.addEventListener('pointerdown',()=>{state.pressStart=performance.now()});canvas.addEventListener('click',()=>{const ms=performance.now()-(state.pressStart||performance.now());state.nextSwingSpeed=clamp(1.18-ms/1000*.65+(state.mouseSweepSpeed||0)*.12,.5,1.24);swing()});
